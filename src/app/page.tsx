@@ -10,6 +10,8 @@ import { Project } from "@/models/Project";
 import { Experience as ExperienceModel } from "@/models/Experience";
 import Preloader from "@/components/Preloader";
 
+export const instant = false;
+
 const DEFAULT_PROFILE = {
   name: "Harshit Bhatia",
   displayWord: "HARSHIT",
