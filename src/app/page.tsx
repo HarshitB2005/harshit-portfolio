@@ -10,6 +10,8 @@ import { Project } from "@/models/Project";
 import { Experience as ExperienceModel } from "@/models/Experience";
 import Preloader from "@/components/Preloader";
 
+export const dynamic = "force-dynamic";
+
 const DEFAULT_PROFILE = {
   name: "Harshit Bhatia",
   displayWord: "HARSHIT",
@@ -26,27 +28,6 @@ const DEFAULT_PROFILE = {
   linkedinUrl: "https://linkedin.com",
   instagramUrl: "https://instagram.com",
 };
-
-const DEFAULT_PROJECTS = [
-  {
-    title: "SkillSync AI",
-    description:
-      "An AI-powered resume analyzer and ATS evaluation platform that scores resumes, highlights skill gaps, and delivers actionable upskilling feedback using structured Gemini API outputs.",
-    tags: ["Next.js", "TypeScript", "Firebase", "Gemini API"],
-    liveUrl: "",
-    repoUrl: "",
-    imageUrl: "",
-  },
-  {
-    title: "Sanskriti Club CMS & Backend",
-    description:
-      "A full-stack backend server and content management API built for IMS Unison University's cultural club to streamline event data, galleries, and media uploads.",
-    tags: ["Node.js", "Express", "MongoDB Atlas", "Cloudinary"],
-    liveUrl: "",
-    repoUrl: "",
-    imageUrl: "",
-  },
-];
 
 const DEFAULT_EXPERIENCE = [
   {
@@ -84,13 +65,14 @@ async function getPortfolioData() {
 
     return {
       profile: profileDoc ? JSON.parse(JSON.stringify(profileDoc)) : DEFAULT_PROFILE,
-      projects: projectDocs.length > 0 ? JSON.parse(JSON.stringify(projectDocs)) : DEFAULT_PROJECTS,
+      projects: JSON.parse(JSON.stringify(projectDocs)),
       experience: expDocs.length > 0 ? JSON.parse(JSON.stringify(expDocs)) : DEFAULT_EXPERIENCE,
     };
-  } catch {
+  } catch (err) {
+    console.error("Failed to fetch portfolio data:", err);
     return {
       profile: DEFAULT_PROFILE,
-      projects: DEFAULT_PROJECTS,
+      projects: [],
       experience: DEFAULT_EXPERIENCE,
     };
   }
